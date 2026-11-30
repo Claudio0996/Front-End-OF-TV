@@ -1,7 +1,33 @@
-.list_container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin: 0;
+/* As colunas ficam numa variável para o cabeçalho e as linhas (SlideItem) alinharem. */
+.table {
+  --slide-cols: 36px minmax(0, 1fr) 210px 120px 176px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: var(--slide-cols);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-sidebar);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.head_actions {
+  text-align: right;
+}
+
+.list {
   list-style: none;
+}
+
+@media (max-width: 860px) {
+  .head {
+    display: none;
+  }
 }

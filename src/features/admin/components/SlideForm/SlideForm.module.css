@@ -1,121 +1,47 @@
-.form_container {
+.form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
 }
 
-.form_input_container {
+.body {
+  padding: 1.25rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  gap: 8px;
-  width: 100%;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-text-label);
+  gap: 1.1rem;
 }
 
-.form_input {
-  width: 100%;
-  height: 42px;
-  padding: 0 0.75rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  color-scheme: dark;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 400;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-
-.form_input:focus {
-  outline: none;
-  border-color: var(--color-primary-hover);
-  box-shadow: var(--focus-ring);
-}
-
-.form_input_image {
-  width: 100%;
-  padding: 3rem 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  border: 1px dashed #334155;
-  border-radius: 5px;
-  background-color: 0f172a;
-  cursor: pointer;
-}
-
-.form_input_hidden {
-  opacity: 0;
-  position: absolute;
-}
-
-.form_input_container_dates {
+.dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-.form_input_checked {
-  display: flex;
-  gap: 5px;
-  align-items: center;
+/* Campos de data com ícone do calendário legível no tema escuro */
+.dates input {
+  color-scheme: dark;
 }
 
-.checkbox_container {
-  position: relative;
-  width: 60px;
-  height: 34px;
-}
-
-/* Botão de enviar (sem classe no JSX) */
-.form_container > button {
-  height: 44px;
-  margin-top: 0.25rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-primary);
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: background-color 0.15s;
-}
-
-.form_container > button:hover {
-  border-color: transparent;
-  background-color: var(--color-primary-hover);
-}
-
-.form_container > button:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-.form_container > button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Dica antes do botão */
-.form_container > p {
-  margin-top: -0.75rem;
-  font-size: 0.8125rem;
+.hint {
+  margin-top: -0.6rem;
+  font-size: 0.78rem;
   color: var(--color-text-muted);
 }
 
-/* Erros aparecem depois do botão */
-.form_container > button ~ p {
-  margin-top: 0;
-  padding: 0.625rem 0.875rem;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-danger-soft);
-  color: #fca5a5;
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-sidebar);
+}
+
+@media (max-width: 480px) {
+  .dates {
+    grid-template-columns: 1fr;
+  }
+
+  .footer > * {
+    flex: 1;
+  }
 }

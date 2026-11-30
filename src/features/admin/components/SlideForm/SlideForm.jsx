@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ImageUploader } from "../ImageUploader/ImageUploader";
+import ui from "../../../../shared/styles/ui.module.css";
 import styles from "./SlideForm.module.css";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createSlide, updateSlide, getApiErrorMessage } from "../../../../shared/apiClient";
@@ -21,7 +22,7 @@ function isoToDateInputValue(iso) {
 }
 
 // slide === null → modo criação; slide preenchido → modo edição.
-export default function SlideForm({ slide = null, onFulffiled }) {
+export default function SlideForm({ slide = null, onFulffiled, onCancel }) {
   const isEdit = Boolean(slide);
   const { state } = useAuth();
   const queryClient = useQueryClient();
@@ -99,47 +100,61 @@ export default function SlideForm({ slide = null, onFulffiled }) {
   }
 
   return (
-    <form className={styles.form_container} onSubmit={handleSubmit}>
-      <label className={styles.form_input_container} htmlFor="title">
-        Título
-        <input
-          className={styles.form_input}
-          type="text"
-          id="title"
-          name="title"
-          defaultValue={slide?.title ?? ""}
-          required
-        />
-      </label>
-
-      <ImageUploader onChangeFile={handleFileChange} fileUrl={previewUrl} fileType={previewType} required={!isEdit} />
-      {isEdit && !file && <p>Clique na mídia para substituí-la, ou deixe como está.</p>}
-
-      <div className={styles.form_input_container_dates}>
-        <label className={styles.form_input_container}>
-          Data inicial
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.body}>
+        <label className={ui.field} htmlFor="title">
+          Título
           <input
-            type="date"
-            defaultValue={slide ? isoToDateInputValue(slide.startAt) : today}
-            className={styles.form_input}
-            name="startAt"
+            className={ui.input}
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Ex.: Campanha Outubro Rosa"
+            defaultValue={slide?.title ?? ""}
             required
           />
         </label>
-        <label className={styles.form_input_container}>
-          Data final
-          <input
-            type="date"
-            defaultValue={slide ? isoToDateInputValue(slide.endAt) : today}
-            className={styles.form_input}
-            name="endAt"
-            required
-          />
-        </label>
+
+        <ImageUploader onChangeFile={handleFileChange} fileUrl={previewUrl} fileType={previewType} required={!isEdit} />
+        {isEdit && !file && <p className={styles.hint}>Clique na mídia para substituí-la, ou deixe como está.</p>}
+
+        <div className={styles.dates}>
+          <label className={ui.field}>
+            Início da exibição
+            <input
+              type="date"
+              defaultValue={slide ? isoToDateInputValue(slide.startAt) : today}
+              className={ui.input}
+              name="startAt"
+              required
+            />
+          </label>
+          <label className={ui.field}>
+            Fim da exibição
+            <input
+              type="date"
+              defaultValue={slide ? isoToDateInputValue(slide.endAt) : today}
+              className={ui.input}
+              name="endAt"
+              required
+            />
+          </label>
+        </div>
+
+        {formError && <p className={`${ui.notice} ${ui.notice_error}`}>{formError}</p>}
+        {isError && <p className={`${ui.notice} ${ui.notice_error}`}>{getApiErrorMessage(error)}</p>}
       </div>
-      <button disabled={isPending}>{isPending ? "Enviando..." : isEdit ? "Salvar alterações" : "Cadastar"}</button>
-      {formError && <p>{formError}</p>}
-      {isError && <p>{getApiErrorMessage(error)}</p>}
+
+      <footer className={styles.footer}>
+        {onCancel && (
+          <button type="button" className={`${ui.btn} ${ui.btn_secondary}`} onClick={onCancel} disabled={isPending}>
+            Cancelar
+          </button>
+        )}
+        <button type="submit" className={`${ui.btn} ${ui.btn_primary}`} disabled={isPending}>
+          {isPending ? "Enviando..." : isEdit ? "Salvar alterações" : "Cadastrar slide"}
+        </button>
+      </footer>
     </form>
   );
 }

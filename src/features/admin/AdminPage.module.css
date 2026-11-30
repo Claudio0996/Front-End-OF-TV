@@ -1,45 +1,60 @@
-.container {
-  width: 100%;
-  min-height: 100vh;
-  padding: 3rem max(1.5rem, calc((100% - 1120px) / 2));
-  background:
-    radial-gradient(1200px 420px at 50% -220px, rgba(79, 70, 229, 0.14), transparent),
-    var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-ui);
+.page {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-.data_container {
-  width: 100%;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+.empty_action {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Carregando ---------- */
+.skeleton {
   display: flex;
   flex-direction: column;
 }
 
-/* Mensagens de carregando, erro, somente leitura e lista vazia */
-.data_container > p {
-  padding: 0.875rem 1.25rem;
+.skeleton_row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
 }
 
-.section_form {
-  background-color: #0c1327;
-  height: 20vh;
-  width: 100%;
-  border-radius: 1.75rem;
+.skeleton_row:last-child {
+  border-bottom: 0;
 }
 
-@media (max-width: 640px) {
-  .container {
-    padding: 1.5rem 1rem;
+.skeleton_thumb,
+.skeleton_line {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-surface-raised) 0%, #232935 50%, var(--color-surface-raised) 100%);
+  background-size: 200% 100%;
+}
+
+.skeleton_thumb {
+  width: 104px;
+  aspect-ratio: 16 / 9;
+}
+
+.skeleton_line {
+  width: 40%;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton_thumb,
+  .skeleton_line {
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
   }
 }

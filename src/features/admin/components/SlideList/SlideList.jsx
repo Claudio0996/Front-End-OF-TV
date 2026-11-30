@@ -11,12 +11,20 @@ export default function SlideList({
   onMove,
 }) {
   return (
-    <ul className={styles.list_container}>
-      {slides.map((item, index) => {
-        return (
+    <div className={styles.table}>
+      <div className={styles.head} aria-hidden="true">
+        <span>#</span>
+        <span>Slide</span>
+        <span>Período de exibição</span>
+        <span>Status</span>
+        <span className={styles.head_actions}>Ações</span>
+      </div>
+      <ul className={styles.list}>
+        {slides.map((item, index) => (
           <SlideItem
             key={item._id}
             data={item}
+            position={index + 1}
             onEdit={onEdit}
             canDelete={canDelete}
             reorder={
@@ -31,8 +39,8 @@ export default function SlideList({
                 : null
             }
           />
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </div>
   );
 }

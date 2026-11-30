@@ -1,9 +1,16 @@
 import { useState } from "react";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+import SlideshowOutlinedIcon from "@mui/icons-material/SlideshowOutlined";
+import SearchOffOutlinedIcon from "@mui/icons-material/SearchOffOutlined";
+import AddIcon from "@mui/icons-material/Add";
+
 import useSlides from "./hooks/useSlides";
 import useReorderSlides from "./hooks/useReorderSlides";
 import { getApiErrorMessage } from "../../shared/apiClient";
 import useAuth from "../auth/hooks/useAuth";
 
+import ui from "../../shared/styles/ui.module.css";
 import styles from "./AdminPage.module.css";
 import Header from "./components/Header/Header";
 import FilterSearch from "./components/FilterSearch/FilterSearch";
@@ -30,21 +37,14 @@ export default function AdminPage() {
   const canDelete = can("slide:delete");
   const isReadOnly = !canCreate && !canEdit && !canDelete && !can("slide:reorder");
 
-  const selectFilter = (value) => {
-    setFilter((prev) => (prev === value ? "all" : value));
-  };
+  const openCreateModal = () => setModal({ mode: "create" });
+  const openEditModal = (slide) => setModal({ mode: "edit", slide });
+  const closeModal = () => setModal(null);
 
-  const openCreateModal = () => {
-    setModal({ mode: "create" });
-  };
-
-  const openEditModal = (slide) => {
-    setModal({ mode: "edit", slide });
-  };
-
-  const closeModal = () => {
-    setModal(null);
-  };
+  const counts = { all: slides.length, active: 0, scheduled: 0, expired: 0 };
+  for (const slide of slides) {
+    if (slide.status in counts) counts[slide.status] += 1;
+  }
 
   const searchTerm = normalizeText(search.trim());
   const filteredData = slides.filter((slide) => {
@@ -70,6 +70,77 @@ export default function AdminPage() {
     reorder.mutate(orderedIds);
   };
 
+  const clearFilters = () => {
+    setFilter("all");
+    setSearch("");
+  };
+
+  let body;
+  if (isPending) {
+    body = (
+      <div className={styles.skeleton} aria-busy="true" aria-label="Carregando slides">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={styles.skeleton_row}>
+            <span className={styles.skeleton_thumb} />
+            <span className={styles.skeleton_line} />
+          </div>
+        ))}
+      </div>
+    );
+  } else if (isError) {
+    body = (
+      <div className={ui.empty}>
+        <ErrorOutlineIcon />
+        <p className={ui.empty_title}>Não foi possível carregar os slides</p>
+        <p>{error?.message || "Tente novamente em instantes."}</p>
+      </div>
+    );
+  } else if (slides.length === 0) {
+    body = (
+      <div className={ui.empty}>
+        <SlideshowOutlinedIcon />
+        <p className={ui.empty_title}>Nenhum slide cadastrado</p>
+        <p>Os slides cadastrados aparecem aqui e são exibidos na TV durante o período definido.</p>
+        {canCreate && (
+          <button
+            type="button"
+            className={`${ui.btn} ${ui.btn_primary} ${styles.empty_action}`}
+            onClick={openCreateModal}
+          >
+            <AddIcon />
+            Cadastrar primeiro slide
+          </button>
+        )}
+      </div>
+    );
+  } else if (filteredData.length === 0) {
+    body = (
+      <div className={ui.empty}>
+        <SearchOffOutlinedIcon />
+        <p className={ui.empty_title}>Nenhum slide encontrado</p>
+        <p>Nenhum slide corresponde à busca ou ao filtro selecionado.</p>
+        <button
+          type="button"
+          className={`${ui.btn} ${ui.btn_secondary} ${styles.empty_action}`}
+          onClick={clearFilters}
+        >
+          Limpar filtros
+        </button>
+      </div>
+    );
+  } else {
+    body = (
+      <SlideList
+        slides={filteredData}
+        onEdit={canEdit ? openEditModal : null}
+        canDelete={canDelete}
+        canReorder={canReorder}
+        isReordering={reorder.isPending}
+        onMove={moveSlide}
+      />
+    );
+  }
+
   return (
     <>
       {modal && (
@@ -80,39 +151,39 @@ export default function AdminPage() {
           onCloseModal={closeModal}
         />
       )}
-      <section className={styles.container}>
-        <Header
-          totalSlides={slides.length}
-          onOpenModal={openCreateModal}
-          canCreate={canCreate}
-          canManageUsers={can("users:manage")}
+
+      <div className={styles.page}>
+        <Header totalSlides={slides.length} onOpenModal={openCreateModal} canCreate={canCreate} />
+
+        <FilterSearch
+          filter={filter}
+          onFiltered={setFilter}
+          search={search}
+          onSearch={setSearch}
+          counts={counts}
         />
-        <FilterSearch filter={filter} onFiltered={selectFilter} search={search} onSearch={setSearch} />
-        <div className={styles.data_container}>
-          {isReadOnly && <p>Você tem acesso somente de visualização.</p>}
-          {isPending && <p>Buscando Slides...</p>}
-          {isError && <p>Erro: {error?.message || "Erro ao buscar slides"}</p>}
-          {reorder.isError && <p>Erro ao reordenar: {getApiErrorMessage(reorder.error)}</p>}
-          {can("slide:reorder") && isFiltering && slides.length > 1 && (
-            <p>Remova o filtro e a busca para reordenar os slides.</p>
-          )}
-          {!isError && slides.length > 0 && filteredData.length === 0 && (
-            <p>Nenhum slide encontrado com esses critérios.</p>
-          )}
-          {!isError && slides.length === 0 ? (
-            <p>Não ha slides cadastrados</p>
-          ) : (
-            <SlideList
-              slides={filteredData}
-              onEdit={canEdit ? openEditModal : null}
-              canDelete={canDelete}
-              canReorder={canReorder}
-              isReordering={reorder.isPending}
-              onMove={moveSlide}
-            />
-          )}
-        </div>
-      </section>
+
+        {isReadOnly && (
+          <p className={ui.notice}>
+            <InfoOutlinedIcon />
+            Você tem acesso somente de visualização.
+          </p>
+        )}
+        {reorder.isError && (
+          <p className={`${ui.notice} ${ui.notice_error}`}>
+            <ErrorOutlineIcon />
+            Erro ao reordenar: {getApiErrorMessage(reorder.error)}
+          </p>
+        )}
+        {can("slide:reorder") && isFiltering && slides.length > 1 && (
+          <p className={ui.notice}>
+            <InfoOutlinedIcon />
+            Para mudar a ordem de exibição, remova o filtro e a busca.
+          </p>
+        )}
+
+        <section className={ui.card}>{body}</section>
+      </div>
     </>
   );
 }

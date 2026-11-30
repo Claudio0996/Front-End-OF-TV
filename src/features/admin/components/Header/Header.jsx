@@ -1,31 +1,24 @@
-import { Link } from "react-router";
-import style from "./Header.module.css";
+import AddIcon from "@mui/icons-material/Add";
+import ui from "../../../../shared/styles/ui.module.css";
 
-export default function Header({ totalSlides, onOpenModal, canCreate = false, canManageUsers = false }) {
+export default function Header({ totalSlides = 0, onOpenModal, canCreate = false }) {
+  const countLabel = totalSlides === 1 ? "1 slide cadastrado" : `${totalSlides} slides cadastrados`;
+
   return (
-    <header className={style.header}>
-      <div className={style.header_container}>
-        <h1 className={style.header_title}>Gerenciar Slides</h1>
-        <p>{totalSlides ? totalSlides : 0} Slides cadastrados</p>
+    <header className={ui.page_header}>
+      <div>
+        <h1 className={ui.page_title}>Slides</h1>
+        <p className={ui.page_subtitle}>Gerencie o que é exibido na TV · {countLabel}</p>
       </div>
 
-      <div className={style.header_actions}>
-        {canManageUsers && (
-          <Link to="/admin/users" className={style.header_link}>
-            Usuários
-          </Link>
-        )}
-        {canCreate && (
-          <button
-            className={style.header_button}
-            onClick={() => {
-              onOpenModal("create");
-            }}
-          >
-            + Novo Slide
+      {canCreate && (
+        <div className={ui.page_actions}>
+          <button type="button" className={`${ui.btn} ${ui.btn_primary}`} onClick={onOpenModal}>
+            <AddIcon />
+            Novo slide
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 }

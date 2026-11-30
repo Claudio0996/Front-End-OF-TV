@@ -5,16 +5,22 @@ import AdminPage from "../features/admin/AdminPage";
 import UsersPage from "../features/users/UsersPage";
 import PrivateRoute from "../app/PrivateRoute";
 import RoleRoute from "../app/RoleRoute";
+import AdminLayout from "../app/AdminLayout";
 
 const router = createBrowserRouter([
   {
     path: "/admin",
     element: <PrivateRoute />,
     children: [
-      { index: true, element: <AdminPage /> },
       {
-        element: <RoleRoute permission="users:manage" />,
-        children: [{ path: "users", element: <UsersPage /> }],
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <AdminPage /> },
+          {
+            element: <RoleRoute permission="users:manage" />,
+            children: [{ path: "users", element: <UsersPage /> }],
+          },
+        ],
       },
     ],
   },

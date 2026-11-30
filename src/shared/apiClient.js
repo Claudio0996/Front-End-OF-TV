@@ -26,10 +26,11 @@ const runRefreshExclusive = (fn) => {
   return fn();
 };
 
-const refreshAccessToken = () => {
+// Resolve com { user, token } da resposta de /auth/refresh.
+const refreshSession = () => {
   if (!refreshPromise) {
     refreshPromise = runRefreshExclusive(() => instance.post("auth/refresh"))
-      .then((response) => response.data.data.token)
+      .then((response) => response.data.data)
       .finally(() => {
         refreshPromise = null;
       });
@@ -37,6 +38,10 @@ const refreshAccessToken = () => {
 
   return refreshPromise;
 };
+
+// Usado ao abrir uma rota privada: o access token só vive em memória, então um F5 recupera a
+// sessão pelo cookie de refresh. Passa pelo mesmo dedupe (e pelo Web Lock, onde existir) do interceptor.
+export const restoreSession = () => refreshSession();
 
 // Retorna uma função de cleanup que remove o interceptor (evita registro duplicado no StrictMode).
 export const setAuthInterceptor = (dispatch) => {
@@ -60,7 +65,7 @@ export const setAuthInterceptor = (dispatch) => {
 
       let newToken;
       try {
-        newToken = await refreshAccessToken();
+        ({ token: newToken } = await refreshSession());
       } catch {
         // 401 no refresh: token expirado, revogado ou reuso detectado (o backend não diferencia).
         dispatch({ type: "REVOKE_DATA", payload: { reason: "expired" } });

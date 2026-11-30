@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import useAuth from "./hooks/useAuth";
 import { loginUser, getApiErrorMessage } from "../../shared/apiClient";
 
+import ui from "../../shared/styles/ui.module.css";
 import styles from "./LoginPage.module.css";
 
 export default function LoginPage() {
@@ -56,56 +57,66 @@ export default function LoginPage() {
   }
 
   return (
-    <section className={styles.container}>
-      <div className={styles.content_container}>
-        <div className={styles.container_header}>
-          <img src="/logo.png" alt="" className={styles.container_image} />
-          <h1>Bem vindo de volta</h1>
-        </div>
+    <main className={styles.page}>
+      <div className={styles.wrapper}>
+        <img src="/logo.png" alt="OF TV" className={styles.logo} />
 
-        <form className={styles.form_container} onSubmit={handleSubmit}>
-          <div className={styles.form_field}>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              className={styles.form_field_input}
-              placeholder="Email"
-              value={emailField.value}
-              onChange={(e) => handleEmailChange(e.target.value)}
-              onBlur={(e) => handleEmailValidation(e.target.value)}
-            />
-            {emailField.error && <p className={styles.error_warning}> {emailField.error}</p>}
-          </div>
+        <section className={styles.card}>
+          <header className={styles.header}>
+            <h1 className={styles.title}>Entrar no painel</h1>
+            <p className={styles.subtitle}>Use seu e-mail e senha para gerenciar os slides.</p>
+          </header>
 
-          <div className={styles.form_field}>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              className={styles.form_field_input}
-              placeholder="Senha"
-              value={passwordField.value}
-              onChange={(e) => handlePasswordChange(e.target.value)}
-              onBlur={(e) => handlePasswordValidation(e.target.value)}
-            />
-            {passwordField.error && <p className={styles.error_warning}> {passwordField.error}</p>}
-          </div>
+          {state.sessionExpired && !isError && (
+            <p className={ui.notice}>Sua sessão expirou. Faça login novamente.</p>
+          )}
+          {isError && <p className={`${ui.notice} ${ui.notice_error}`}>{getApiErrorMessage(error)}</p>}
 
-          <button
-            type="submit"
-            className={styles.form_button}
-            disabled={!!emailField.error || !!passwordField.error || isPending}
-          >
-            Logar
-          </button>
-        </form>
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            <label className={ui.field} htmlFor="email">
+              E-mail
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
+                className={ui.input}
+                placeholder="voce@empresa.com"
+                value={emailField.value}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                onBlur={(e) => handleEmailValidation(e.target.value)}
+              />
+              {emailField.error && <span className={ui.field_error}>{emailField.error}</span>}
+            </label>
+
+            <label className={ui.field} htmlFor="password">
+              Senha
+              <input
+                type="password"
+                id="password"
+                name="password"
+                autoComplete="current-password"
+                className={ui.input}
+                placeholder="••••••••"
+                value={passwordField.value}
+                onChange={(e) => handlePasswordChange(e.target.value)}
+                onBlur={(e) => handlePasswordValidation(e.target.value)}
+              />
+              {passwordField.error && <span className={ui.field_error}>{passwordField.error}</span>}
+            </label>
+
+            <button
+              type="submit"
+              className={`${ui.btn} ${ui.btn_primary} ${ui.btn_block} ${styles.submit}`}
+              disabled={!!emailField.error || !!passwordField.error || isPending}
+            >
+              {isPending ? "Entrando..." : "Entrar"}
+            </button>
+          </form>
+        </section>
+
+        <p className={styles.footer}>OF TV · Painel de conteúdo</p>
       </div>
-
-      {state.sessionExpired && !isError && (
-        <p className={styles.error_warning}>Sua sessão expirou. Faça login novamente.</p>
-      )}
-      {isError && <p className={styles.error_warning}>{getApiErrorMessage(error)}</p>}
-    </section>
+    </main>
   );
 }

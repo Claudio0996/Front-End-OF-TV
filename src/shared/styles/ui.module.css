@@ -1,0 +1,270 @@
+/* Peças visuais compartilhadas entre as páginas do painel. */
+
+/* ---------- Botões ---------- */
+.btn {
+  height: 38px;
+  padding: 0 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.btn svg {
+  font-size: 1.15rem;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+}
+
+.btn_primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn_primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn_secondary {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text-label);
+}
+
+.btn_secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.btn_danger {
+  background-color: var(--color-danger-strong);
+  color: #fff;
+}
+
+.btn_danger:hover:not(:disabled) {
+  background-color: var(--color-danger);
+}
+
+.btn_sm {
+  height: 30px;
+  padding: 0 0.7rem;
+  font-size: 0.8125rem;
+}
+
+.btn_block {
+  width: 100%;
+  height: 42px;
+}
+
+/* ---------- Botão só de ícone ---------- */
+.icon_btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.icon_btn svg {
+  font-size: 1.15rem;
+}
+
+.icon_btn:hover:not(:disabled) {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.icon_btn:disabled {
+  opacity: 0.3;
+}
+
+.icon_btn_danger:hover:not(:disabled) {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* ---------- Cabeçalho de página ---------- */
+.page_header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page_title {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.page_subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.page_actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ---------- Card / painel ---------- */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* ---------- Avisos (info, erro) ---------- */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-label);
+  font-size: 0.875rem;
+}
+
+.notice svg {
+  flex-shrink: 0;
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+}
+
+.notice_error {
+  border-color: rgba(242, 109, 109, 0.3);
+  background-color: var(--color-danger-soft);
+  color: #ffb4b4;
+}
+
+.notice_error svg {
+  color: var(--color-danger);
+}
+
+/* ---------- Estado vazio ---------- */
+.empty {
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.empty svg {
+  margin-bottom: 0.25rem;
+  font-size: 2.25rem;
+  color: var(--color-text-subtle);
+}
+
+.empty_title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---------- Campos de formulário ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-label);
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.input:hover {
+  border-color: #3a4352;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.field_error {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
+/* ---------- Badge de status ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 24px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.badge_active {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.badge_scheduled {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.badge_expired {
+  background-color: var(--color-neutral-soft);
+  color: var(--color-text-muted);
+}

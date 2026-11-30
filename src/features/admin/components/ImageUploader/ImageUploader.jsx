@@ -1,3 +1,4 @@
+import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import styles from "./ImageUploader.module.css";
 import { MEDIA_ACCEPT_ATTRIBUTE } from "../../../../shared/media";
 
@@ -8,21 +9,28 @@ export function ImageUploader({ fileUrl, fileType, onChangeFile, required = true
   let content;
 
   if (fileUrl && fileType?.startsWith("image")) {
-    content = <img src={fileUrl} className={styles.image_preview} alt="Imagem a ser publicada" />;
+    content = <img src={fileUrl} className={styles.preview} alt="Imagem a ser publicada" />;
   } else if (!fileUrl) {
-    content = <p>Clique aqui para fazer upload de imagem</p>;
+    content = (
+      <div className={styles.placeholder}>
+        <CloudUploadOutlinedIcon />
+        <span className={styles.placeholder_title}>Clique para enviar uma mídia</span>
+        <span className={styles.placeholder_hint}>Imagem ou vídeo · formato 16:9 recomendado</span>
+      </div>
+    );
   } else {
-    content = <video src={fileUrl} autoPlay muted loop></video>;
+    content = <video src={fileUrl} className={styles.preview} autoPlay muted loop playsInline></video>;
   }
+
   return (
-    <label htmlFor="image" className={styles.image_container}>
-      Slide
-      <div className={styles.image}>{content}</div>
+    <label htmlFor="image" className={styles.container}>
+      Mídia
+      <div className={`${styles.dropzone} ${fileUrl ? styles.dropzone_filled : ""}`}>{content}</div>
       <input
         type="file"
         name="image"
         id="image"
-        className={styles.image_hidden}
+        className={styles.hidden}
         required={required}
         accept={MEDIA_ACCEPT_ATTRIBUTE}
         onChange={(e) => {
