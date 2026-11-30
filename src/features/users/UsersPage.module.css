@@ -1,0 +1,74 @@
+.container {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 2rem 10rem;
+  background-color: #020617;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.header_title {
+  font-size: 32px;
+}
+
+.header_link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.list_container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.user_item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #101829;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+.user_info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.user_name {
+  font-weight: 700;
+}
+
+.user_email {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.user_select {
+  background-color: #0f172a;
+  color: #fff;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+.user_select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

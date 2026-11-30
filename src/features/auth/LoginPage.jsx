@@ -3,13 +3,13 @@ import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
 import useAuth from "./hooks/useAuth";
-import { loginUser } from "../../shared/apiClient";
+import { loginUser, getApiErrorMessage } from "../../shared/apiClient";
 
 import styles from "./LoginPage.module.css";
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { dispatch } = useAuth();
+  const { state, dispatch } = useAuth();
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: loginUser,
     onSuccess: (responseData) => {
@@ -22,11 +22,11 @@ export default function LoginPage() {
   const [passwordField, setPasswordField] = useState({ value: "", error: "" });
 
   function handleEmailChange(value) {
-    setEmailField((prev) => ({ error: "", value: value }));
+    setEmailField({ error: "", value });
   }
 
   function handlePasswordChange(value) {
-    setPasswordField((prev) => ({ error: "", value: value }));
+    setPasswordField({ error: "", value });
   }
 
   function handleEmailValidation(value) {
@@ -102,7 +102,10 @@ export default function LoginPage() {
         </form>
       </div>
 
-      {isError && <p className={styles.error_warning}>{error.message}</p>}
+      {state.sessionExpired && !isError && (
+        <p className={styles.error_warning}>Sua sessão expirou. Faça login novamente.</p>
+      )}
+      {isError && <p className={styles.error_warning}>{getApiErrorMessage(error)}</p>}
     </section>
   );
 }

@@ -47,6 +47,26 @@
   font-size: 0.8rem;
 }
 
+.info_container_right_move {
+  display: flex;
+  gap: 5px;
+}
+
+.info_container_right_move_button {
+  padding: 5px 8px;
+  background-color: #334155;
+}
+
+.info_container_right_move_button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.info_container_right_edit {
+  padding: 5px 15px;
+  background-color: #334155;
+}
+
 .info_container_right_exclude {
   padding: 5px 15px;
   background-color: brown;

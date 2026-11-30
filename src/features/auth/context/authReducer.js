@@ -5,6 +5,7 @@ const authReducer = (state, action) => {
         ...state,
         user: action.payload.user,
         token: action.payload.token,
+        sessionExpired: false,
       };
     }
     case "ALTER_TOKEN": {
@@ -17,6 +18,8 @@ const authReducer = (state, action) => {
       return {
         user: null,
         token: null,
+        // true quando a sessão caiu sozinha (refresh falhou), para a tela de login avisar.
+        sessionExpired: action.payload?.reason === "expired",
       };
     }
 

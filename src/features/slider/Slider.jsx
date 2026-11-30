@@ -8,7 +8,7 @@ export default function Slider({ slides }) {
   const length = slides.length;
 
   useEffect(() => {
-    if (slides.length === 0) {
+    if (length === 0) {
       return;
     }
     const timer = setInterval(() => {
@@ -16,7 +16,7 @@ export default function Slider({ slides }) {
     }, 15000);
 
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [length]);
 
   if (!slides.length) {
     return <p style={{ textAlign: "center" }}>Não há slides para mostrar no momento</p>;

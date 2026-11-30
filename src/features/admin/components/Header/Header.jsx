@@ -1,6 +1,7 @@
+import { Link } from "react-router";
 import style from "./Header.module.css";
 
-export default function Header({ totalSlides, onOpenModal }) {
+export default function Header({ totalSlides, onOpenModal, canCreate = false, canManageUsers = false }) {
   return (
     <header className={style.header}>
       <div className={style.header_container}>
@@ -8,14 +9,23 @@ export default function Header({ totalSlides, onOpenModal }) {
         <p>{totalSlides ? totalSlides : 0} Slides cadastrados</p>
       </div>
 
-      <button
-        className={style.header_button}
-        onClick={() => {
-          onOpenModal("create");
-        }}
-      >
-        + Novo Slide
-      </button>
+      <div className={style.header_actions}>
+        {canManageUsers && (
+          <Link to="/admin/users" className={style.header_link}>
+            Usuários
+          </Link>
+        )}
+        {canCreate && (
+          <button
+            className={style.header_button}
+            onClick={() => {
+              onOpenModal("create");
+            }}
+          >
+            + Novo Slide
+          </button>
+        )}
+      </div>
     </header>
   );
 }

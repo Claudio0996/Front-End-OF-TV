@@ -17,6 +17,17 @@
   font-size: 32px;
 }
 
+.header_actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.header_link {
+  color: #fff;
+  text-decoration: underline;
+}
+
 .header_button {
   background-color: #4f46e5;
 }
