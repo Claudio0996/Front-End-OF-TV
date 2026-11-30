@@ -10,8 +10,17 @@ import FilterSearch from "./components/FilterSearch/FilterSearch";
 import SlideList from "./components/SlideList/SlideList";
 import SlideModal from "./components/SlideModal/SlideModal";
 
+// Busca sem diferenciar maiúsculas nem acentos ("promoção" acha "Promocao").
+function normalizeText(text) {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+}
+
 export default function AdminPage() {
   const [filter, setFilter] = useState("all");
+  const [search, setSearch] = useState("");
   // null | { mode: "create" } | { mode: "edit", slide }
   const [modal, setModal] = useState(null);
   const { slides, isPending, isError, error } = useSlides();
@@ -37,10 +46,16 @@ export default function AdminPage() {
     setModal(null);
   };
 
-  const filteredData = filter === "all" ? slides : slides.filter((slide) => slide.status === filter);
+  const searchTerm = normalizeText(search.trim());
+  const filteredData = slides.filter((slide) => {
+    const matchesStatus = filter === "all" || slide.status === filter;
+    const matchesSearch = !searchTerm || normalizeText(slide.title ?? "").includes(searchTerm);
+    return matchesStatus && matchesSearch;
+  });
+  const isFiltering = filter !== "all" || searchTerm !== "";
 
-  // A API exige a lista completa de IDs, então só dá para reordenar sem filtro.
-  const canReorder = can("slide:reorder") && filter === "all";
+  // A API exige a lista completa de IDs, então só dá para reordenar sem filtro nem busca.
+  const canReorder = can("slide:reorder") && !isFiltering;
   const reorder = useReorderSlides();
 
   const moveSlide = (index, direction) => {
@@ -72,14 +87,17 @@ export default function AdminPage() {
           canCreate={canCreate}
           canManageUsers={can("users:manage")}
         />
-        <FilterSearch filter={filter} onFiltered={selectFilter} />
+        <FilterSearch filter={filter} onFiltered={selectFilter} search={search} onSearch={setSearch} />
         <div className={styles.data_container}>
           {isReadOnly && <p>Você tem acesso somente de visualização.</p>}
           {isPending && <p>Buscando Slides...</p>}
           {isError && <p>Erro: {error?.message || "Erro ao buscar slides"}</p>}
           {reorder.isError && <p>Erro ao reordenar: {getApiErrorMessage(reorder.error)}</p>}
-          {can("slide:reorder") && filter !== "all" && slides.length > 1 && (
-            <p>Remova o filtro para reordenar os slides.</p>
+          {can("slide:reorder") && isFiltering && slides.length > 1 && (
+            <p>Remova o filtro e a busca para reordenar os slides.</p>
+          )}
+          {!isError && slides.length > 0 && filteredData.length === 0 && (
+            <p>Nenhum slide encontrado com esses critérios.</p>
           )}
           {!isError && slides.length === 0 ? (
             <p>Não ha slides cadastrados</p>

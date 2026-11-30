@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styles from "./SlideItem.module.css";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -7,14 +8,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteSlide } from "../../../../shared/apiClient";
 import useAuth from "../../../auth/hooks/useAuth";
 
+const STATUS_LABELS = {
+  active: "Ativo",
+  scheduled: "Agendado",
+  expired: "Expirado",
+};
+
 // `reorder` é null quando a reordenação está indisponível (filtro ativo ou papel sem permissão).
 // `onEdit` null esconde o botão editar; `canDelete` false esconde o excluir.
 export default function SlideItem({ data, onEdit = null, canDelete = false, reorder = null }) {
   const { state } = useAuth();
   const queryClient = useQueryClient();
-  const { mutate } = useMutation({
+  // Excluir é feito em dois cliques: o primeiro pede confirmação na própria linha.
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const { mutate, isPending: isDeleting } = useMutation({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["slides"], exact: false });
+    },
+    onError: () => {
+      setIsConfirmingDelete(false);
     },
     mutationFn: deleteSlide,
   });
@@ -35,7 +47,9 @@ export default function SlideItem({ data, onEdit = null, canDelete = false, reor
         </div>
       </section>
       <section className={styles.info_container_right}>
-        <span className={`${styles.info_container_status} ${styles[data.status]}`}>{data.status}</span>
+        <span className={`${styles.info_container_status} ${styles[data.status]}`}>
+          {STATUS_LABELS[data.status] ?? data.status}
+        </span>
         {reorder && (
           <div className={styles.info_container_right_move}>
             <button
@@ -67,16 +81,40 @@ export default function SlideItem({ data, onEdit = null, canDelete = false, reor
             <EditOutlinedIcon />
           </button>
         )}
-        {canDelete && (
+        {canDelete && !isConfirmingDelete && (
           <button
             className={styles.info_container_right_exclude}
             aria-label="Excluir slide"
             onClick={() => {
-              mutate({ token: state.token, id: data._id });
+              setIsConfirmingDelete(true);
             }}
           >
             <DeleteOutlineOutlinedIcon />
           </button>
+        )}
+        {canDelete && isConfirmingDelete && (
+          <div className={styles.confirm_container} role="group" aria-label="Confirmar exclusão">
+            <span className={styles.confirm_text}>Excluir?</span>
+            <button
+              className={styles.confirm_cancel}
+              disabled={isDeleting}
+              onClick={() => {
+                setIsConfirmingDelete(false);
+              }}
+            >
+              Cancelar
+            </button>
+            <button
+              className={styles.confirm_delete}
+              disabled={isDeleting}
+              autoFocus
+              onClick={() => {
+                mutate({ token: state.token, id: data._id });
+              }}
+            >
+              {isDeleting ? "Excluindo..." : "Excluir"}
+            </button>
+          </div>
         )}
       </section>
     </li>

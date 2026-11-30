@@ -1,25 +1,41 @@
 .form_container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 1.25rem;
 }
 
 .form_input_container {
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-label);
 }
 
 .form_input {
-  background-color: #0f172a;
-  color: white;
-  height: 30px;
-  border: 1px solid #334155;
-  border-radius: 5px;
-  padding: 10px;
   width: 100%;
+  height: 42px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: dark;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.form_input:focus {
+  outline: none;
+  border-color: var(--color-primary-hover);
+  box-shadow: var(--focus-ring);
 }
 
 .form_input_image {
@@ -42,8 +58,9 @@
 }
 
 .form_input_container_dates {
-  display: flex;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
 
 .form_input_checked {
@@ -56,4 +73,49 @@
   position: relative;
   width: 60px;
   height: 34px;
+}
+
+/* Botão de enviar (sem classe no JSX) */
+.form_container > button {
+  height: 44px;
+  margin-top: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.form_container > button:hover {
+  border-color: transparent;
+  background-color: var(--color-primary-hover);
+}
+
+.form_container > button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.form_container > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Dica antes do botão */
+.form_container > p {
+  margin-top: -0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* Erros aparecem depois do botão */
+.form_container > button ~ p {
+  margin-top: 0;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-danger-soft);
+  color: #fca5a5;
 }
