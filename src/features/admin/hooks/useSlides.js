@@ -21,7 +21,8 @@ export default function useSlides() {
     },
     queryKey: ["slides"],
     placeholderData: [],
-    refetchInterval: isReordering ? false : 5000, // Refaz a query a cada 5 segundos para manter atualizado
+    // As próprias ações do painel já invalidam a lista; o polling só traz mudanças de outros editores.
+    refetchInterval: isReordering ? false : 30 * 1000,
   });
 
   return { slides, isPending, error, isError };

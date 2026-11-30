@@ -1,0 +1,7 @@
+# Arquivos do build têm hash no nome: podem ficar em cache "para sempre".
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# O service worker precisa ser revalidado sempre, senão uma versão nova demora a chegar.
+/media-sw.js
+  Cache-Control: no-cache

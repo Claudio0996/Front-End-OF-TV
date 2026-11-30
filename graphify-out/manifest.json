@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "src/features/admin/hooks/useSlides.js": {
-    "mtime": 1796048731.9119337,
-    "seen": 1796048787.2240608,
-    "ast_hash": "d512d1b2cfab48e9e2470fc30ea454a0",
+    "mtime": 1796058152.2127519,
+    "seen": 1796058173.61982,
+    "ast_hash": "f0a20f109deab266b2c73ab3ca539e78",
     "semantic_hash": ""
   },
   "src/features/auth/LoginPage.jsx": {
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "src/features/auth/context/AuthContext.jsx": {
-    "mtime": 1796051858.2146246,
-    "seen": 1796051891.7422864,
-    "ast_hash": "0933c96be9c0c60992cc4413a5e2a099",
+    "mtime": 1796051900.365703,
+    "seen": 1796058004.797544,
+    "ast_hash": "964d5e8a8dae023125a132df088ba223",
     "semantic_hash": ""
   },
   "src/features/auth/context/authReducer.js": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "src/features/slider/Slider.jsx": {
-    "mtime": 1796048718.795014,
-    "seen": 1796048787.224085,
-    "ast_hash": "650f9a605f78eda229b19e3a86b6826a",
+    "mtime": 1796058152.213129,
+    "seen": 1796058173.6198528,
+    "ast_hash": "1cd45a92b5d0211d8425ee84ceb07296",
     "semantic_hash": ""
   },
   "src/features/slider/Slider.module.css": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "src/features/slider/useAcitveSlides.js": {
-    "mtime": 1789653141.017129,
-    "seen": 1796048016.9377155,
-    "ast_hash": "bd041921029f8d2ca6be64da372aa0ea",
+    "mtime": 1796058152.2001574,
+    "seen": 1796058173.6198602,
+    "ast_hash": "ac6f2c018a131fb2bf7b4eee74301d4b",
     "semantic_hash": ""
   },
   "src/index.css": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "src/main.jsx": {
-    "mtime": 1796048718.4908452,
-    "seen": 1796048787.2240946,
-    "ast_hash": "9cfab8a78c890666ec3eae8b37634650",
+    "mtime": 1796058152.2000244,
+    "seen": 1796058173.619874,
+    "ast_hash": "d41166e2ee6a9d81855d5cd28cfa3f3c",
     "semantic_hash": ""
   },
   "src/routes/router.jsx": {
@@ -6525,6 +6525,18 @@
     "mtime": 1796051040.6057878,
     "seen": 1796051456.772411,
     "ast_hash": "995902c0be45c0ffada2902f417c9568",
+    "semantic_hash": ""
+  },
+  "public/media-sw.js": {
+    "mtime": 1796058137.9250762,
+    "seen": 1796058173.6197312,
+    "ast_hash": "26aa064e1061db297d9e508b2e8b6e85",
+    "semantic_hash": ""
+  },
+  "src/shared/mediaCache.js": {
+    "mtime": 1796058152.1998146,
+    "seen": 1796058173.6198926,
+    "ast_hash": "8999307f2352e2cffaad5b64454a6faa",
     "semantic_hash": ""
   }
 }
