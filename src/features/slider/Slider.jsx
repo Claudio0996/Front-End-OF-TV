@@ -3,18 +3,21 @@ import { useState, useEffect, useCallback } from "react";
 import { syncMediaCache } from "../../shared/mediaCache.js";
 import styles from "./Slider.module.css";
 
-// Imagens ficam na tela por um tempo fixo; vídeos ficam até terminar (evento `ended`).
-const IMAGE_DURATION_MS = 15000;
+// Todo conteúdo (imagem ou vídeo) fica na tela pelo mesmo tempo. O vídeo toca uma vez,
+// sem loop, e congela no último quadro até o tempo acabar.
+const SLIDE_DURATION_MS = 15000;
 
 export default function Slider({ slides }) {
-  // Contador que só cresce: o slide ativo é `position % length`. Usar um contador (e não o
+  // `current` só cresce: o slide ativo é `current % length`. Usar um contador (e não o
   // índice) garante que o vídeo reinicie mesmo quando a lista tem um único slide.
-  const [position, setPosition] = useState(0);
+  // `previous` mantém o slide anterior montado por baixo enquanto o novo faz o fade-in.
+  const [positions, setPositions] = useState({ current: 0, previous: null });
+  const { current, previous } = positions;
 
   const length = slides.length;
-  const activeSlide = length ? slides[position % length] : null;
-  const isVideo = activeSlide?.mediaType === "video";
-  // Depende da URL (não do objeto) para um refetch da lista não reiniciar o tempo da imagem.
+  const activeSlide = length ? slides[current % length] : null;
+  const previousSlide = length && previous !== null ? slides[previous % length] : null;
+  // Depende da URL (não do objeto) para um refetch da lista não reiniciar o tempo do slide.
   const activeUrl = activeSlide?.mediaUrl;
 
   // Lista de mídias como string: só reenvia ao service worker quando os slides mudam de fato.
@@ -26,36 +29,74 @@ export default function Slider({ slides }) {
     }
   }, [mediaUrls]);
 
-  const goToNext = useCallback(() => setPosition((prev) => prev + 1), []);
+  const goToNext = useCallback(
+    // Se um fade ainda está rodando (ex.: vídeo novo deu erro), o slide visível por baixo
+    // continua sendo o `previous`; trocá-lo pelo slide com erro deixaria a tela vazia.
+    () =>
+      setPositions((prev) => ({
+        current: prev.current + 1,
+        previous: prev.previous ?? prev.current,
+      })),
+    [],
+  );
+
+  const finishTransition = useCallback(
+    () => setPositions((prev) => ({ ...prev, previous: null })),
+    [],
+  );
 
   useEffect(() => {
-    if (!activeUrl || isVideo) {
+    if (!activeUrl) {
       return;
     }
-    const timer = setTimeout(goToNext, IMAGE_DURATION_MS);
+    const timer = setTimeout(goToNext, SLIDE_DURATION_MS);
 
     return () => clearTimeout(timer);
-  }, [activeUrl, isVideo, position, goToNext]);
+  }, [activeUrl, current, goToNext]);
 
   if (!activeSlide) {
     return <p style={{ textAlign: "center" }}>Não há slides para mostrar no momento</p>;
   }
 
-  if (isVideo) {
+  return (
+    <div className={styles.stage}>
+      {previousSlide && (
+        <SlideMedia key={previous} slide={previousSlide} className={styles.layer} alt="" />
+      )}
+      <SlideMedia
+        key={current}
+        slide={activeSlide}
+        // Sem slide anterior (primeiro da sessão) não há o que esmaecer: aparece direto.
+        className={previousSlide ? `${styles.layer} ${styles.entering}` : styles.layer}
+        onAnimationEnd={finishTransition}
+        onError={goToNext}
+      />
+    </div>
+  );
+}
+
+function SlideMedia({ slide, className, onAnimationEnd, onError, alt = "Slide ativo" }) {
+  if (slide.mediaType === "video") {
     return (
       <video
-        key={position}
-        src={activeSlide.mediaUrl}
+        src={slide.mediaUrl}
         autoPlay
         muted
         playsInline
         preload="auto"
-        onEnded={goToNext}
-        onError={goToNext}
-        className={styles.content}
+        onAnimationEnd={onAnimationEnd}
+        onError={onError}
+        className={className}
       ></video>
     );
   }
 
-  return <img src={activeSlide.mediaUrl} alt="Slide ativo" className={styles.content} />;
+  return (
+    <img
+      src={slide.mediaUrl}
+      alt={alt}
+      onAnimationEnd={onAnimationEnd}
+      className={className}
+    />
+  );
 }

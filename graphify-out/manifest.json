@@ -402,15 +402,15 @@
     "semantic_hash": ""
   },
   "src/features/slider/Slider.jsx": {
-    "mtime": 1796058152.213129,
-    "seen": 1796058173.6198528,
-    "ast_hash": "1cd45a92b5d0211d8425ee84ceb07296",
+    "mtime": 1796145350.800791,
+    "seen": 1796145381.0599895,
+    "ast_hash": "b942598fde99173da05673e27b8d9394",
     "semantic_hash": ""
   },
   "src/features/slider/Slider.module.css": {
-    "mtime": 1789653141.017129,
-    "seen": 1796048016.9377131,
-    "ast_hash": "12c845b11a8c78b9b4cb05c33e06a8c6",
+    "mtime": 1796145259.874841,
+    "seen": 1796145381.0599945,
+    "ast_hash": "4a828337f2d373bbcb0f4b8d909fbf7e",
     "semantic_hash": ""
   },
   "src/features/slider/useAcitveSlides.js": {
@@ -6528,15 +6528,21 @@
     "semantic_hash": ""
   },
   "public/media-sw.js": {
-    "mtime": 1796058137.9250762,
-    "seen": 1796058173.6197312,
-    "ast_hash": "26aa064e1061db297d9e508b2e8b6e85",
+    "mtime": 1796058184.5510907,
+    "seen": 1796145381.0598571,
+    "ast_hash": "d446203eebdbc712309c78c20d27f1a6",
     "semantic_hash": ""
   },
   "src/shared/mediaCache.js": {
     "mtime": 1796058152.1998146,
     "seen": 1796058173.6198926,
     "ast_hash": "8999307f2352e2cffaad5b64454a6faa",
+    "semantic_hash": ""
+  },
+  "_bmad-output/plan-transicao-suave-e-duracao-15s.md": {
+    "mtime": 1796145357.9309328,
+    "seen": 1796145381.0630603,
+    "ast_hash": "40344c8d22de5dd4e801fa8e876a75d7",
     "semantic_hash": ""
   }
 }

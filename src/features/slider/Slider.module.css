@@ -1,5 +1,28 @@
-.content {
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   object-fit: cover;
+}
+
+.entering {
+  animation: fadeIn 1200ms ease-in-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

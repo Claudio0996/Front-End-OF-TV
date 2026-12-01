@@ -1,17 +1,17 @@
-# Graph Report - frontend-of-tv  (2026-11-30)
+# Graph Report - frontend-of-tv  (2026-12-01)
 
 ## Corpus Check
-- 805 files · ~816,612 words
+- 806 files · ~817,259 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 139 file(s) not represented in the graph (top: .toml 122, .csv 12, (none) 4)
 
 ## Summary
-- 13180 nodes · 20232 edges · 1106 communities (922 shown, 184 thin omitted)
+- 13188 nodes · 20240 edges · 1100 communities (915 shown, 185 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 380 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `39f5d62d`
+- Built from commit: `0baec24d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,11 +30,11 @@
 - TicketError
 - Slicing
 - .claude/skills/bmad/scripts/knowledge.py
-- Any
+- .claude/skills/bmad/scripts/setup.py
 - .agents/skills/bmad/scripts/setup.py
-- .claude/skills/bmad-brainstorming/scripts/frontmatter.py
+- .claude/skills/bmad-brainstorming/scripts/ideas.py
 - resolve_personas.py
-- eval_common.py
+- plan-transicao-suave-e-duracao-15s.md
 - .claude/skills/bmad/scripts/render_skill.py
 - .agents/skills/bmad/scripts/config_utils.py
 - brain.py
@@ -42,20 +42,20 @@
 - tomllib
 - propose_cut
 - Path
-- .claude/skills/bmad/scripts/setup.py
+- is_link
 - package.json
 - memlog.py
 - .claude/skills/bmad/scripts/setup.py
 - .claude/skills/bmad/scripts/migrate_v6.py
 - os
-- Any
+- .agents/skills/bmad/scripts/config_utils.py
 - .agents/skills/bmad-shard-pro/scripts/shard_tool.py
 - run_evals.py
 - .agents/skills/bmad/scripts/detect_env.py
 - LoginPage.jsx
 - .agents/skills/bmod-method/scripts/tickets.py
 - cut_check.py
-- copy
+- ConfigError
 - bmad-customize/scripts/frontmatter.py
 - Setup, Adoption, and Refresh Steps
 - .agents/skills/bmad/scripts/bmod_utils.py
@@ -86,7 +86,7 @@
 - {title}
 - {title}
 - {title}
-- UsersPage.jsx
+- useAuth
 - Quill — Experience Spine
 - INSTRUCTIONS
 - Build Auto Workflow
@@ -152,11 +152,11 @@
 - design-example-shadcn.md
 - active_initiative
 - Party Memory
-- .agents/skills/bmad/scripts/resolve_config.py
+- _anchor_customization_file_refs
 - Detailed Mapping
 - Shard Pro
 - {title}
-- InstalledModule
+- is_path_field
 - [Title]
 - design-example-editorial.md
 - INSTRUCTIONS
@@ -165,7 +165,7 @@
 - Run
 - Ingest
 - Decide: Routing and the Acceptance Verdict
-- .claude/skills/bmad-brainstorming/scripts/ideas.py
+- fix_command
 - {title}
 - {title}
 - leaf_stem
@@ -408,7 +408,7 @@
 - Pact.js Utils Overview
 - Recurse (Polling) Utility
 - BMad Customize
-- clean
+- Setup
 - bmad-tea-automate/workflow.yaml
 - Step 1: Load Context & Knowledge Base
 - session_to_resources
@@ -464,8 +464,8 @@
 - .agents/skills/bmad-deep-recon/scripts/frontmatter.py
 - Retrospective Workflow
 - .agents/skills/bmad/scripts/resolve_customization.py
-- merged_frontmatter
-- json
+- missing_scalars
+- aggregate_benchmark.py
 - Step 5: Validate & Complete
 - Step 1: Assess Edit Target
 - red/workflow.yaml
@@ -575,12 +575,11 @@
 - {title}
 - registry.py
 - BMad Forge Idea
-- pathlib
+- scan_config_reads.py
 - {title}
 - {title}
 - Ship
 - {title}
-- _SourceLoader
 - Subagent 3B-mobile: Generate Mobile Tests
 - bindingNames
 - Subagent 3B: Isolation Quality Check
@@ -631,7 +630,6 @@
 - WebhookTimeoutError and Debugging
 - Reviewing a change
 - [Title]
-- is_path_field
 - INSTRUCTIONS
 - Creating a Party
 - write_leaf
@@ -660,7 +658,6 @@
 - Subagent 4A: Security NFR Evidence Audit
 - PHASE 1: REQUIREMENTS TRACEABILITY
 - Outcome-Driven Prompt Quality
-- datetime
 - Webhook Provider Patterns
 - Advanced Elicitation
 - Building with `bmad-build`
@@ -672,7 +669,6 @@
 - {title}
 - {title}
 - apiClient.js
-- BMad Facilitate
 - Party Memory
 - Shard Pro
 - {title}
@@ -695,8 +691,7 @@
 - Subagent 3C: Maintainability Quality Check
 - Subagent 3E: Performance Quality Check
 - PHASE 2: QUALITY GATE DECISION
-- router.jsx
-- lookup_homes
+- PlayerPage.jsx
 - _mirror_values
 - Pattern Examples
 - Webhook Testing Risk Guidance
@@ -748,7 +743,6 @@
 - Subagent Mode
 - Edge-Case Lens
 - Structure Models
-- lookup_homes
 - {title}
 - {title}
 - Method planning guidance
@@ -1088,11 +1082,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1106 total, 184 thin omitted)
+## Communities (1100 total, 185 thin omitted)
 
 ### Community 0 - "detect_env.py"
-Cohesion: 0.05
-Nodes (54): ConfigError, _dedupe_strings(), _normalize_filter_tags(), normalize_harness_slug(), _normalize_model_entry_dict(), _normalize_tag_list(), parse_literal_string_list(), parse_model_entries() (+46 more)
+Cohesion: 0.07
+Nodes (37): central_config_layers(), project_user_config_path(), worktree_fallback_user_config_candidate(), _atomic_write_text(), _catalog_match_order(), catalog_suggestions_for_harness(), classify_models(), _compact_tier_entries() (+29 more)
 
 ### Community 1 - "Path"
 Cohesion: 0.13
@@ -1100,7 +1094,7 @@ Nodes (17): blob_lines(), check_code(), check_history(), cmd_anchors(), find_blo
 
 ### Community 2 - ".claude/skills/bmad/scripts/config_utils.py"
 Cohesion: 0.06
-Nodes (44): _anchor_layer_paths(), _walk(), _anchor_single_path(), apply_worktree_path_fallbacks(), _walk(), _collect_table_keys_and_open_prefixes(), discover_default_skill_roots(), _discover_module_schemas() (+36 more)
+Nodes (66): _anchor_layer_paths(), _anchor_single_path(), central_config_layers_for_roots(), check_central_config(), check_customization(), _check_missing_file_refs(), _check_rules_file_for_skill(), _check_skill_override_file() (+58 more)
 
 ### Community 3 - "sys"
 Cohesion: 0.10
@@ -1108,7 +1102,7 @@ Nodes (18): _alias(), _bad_member(), build_collective(), register(), build_parse
 
 ### Community 4 - "bmod_utils.py"
 Cohesion: 0.09
-Nodes (38): absent_records(), compare_prerelease(), compare_semver(), ConfigDefault, ConfigQuestion, conflicting_question_key(), grouped(), is_skill() (+30 more)
+Nodes (39): absent_records(), compare_prerelease(), compare_semver(), ConfigDefault, conflicting_question_key(), grouped(), is_skill(), KnowledgeEntry (+31 more)
 
 ### Community 5 - ".agents/skills/bmad-brainstorming/scripts/frontmatter.py"
 Cohesion: 0.15
@@ -1124,7 +1118,7 @@ Nodes (21): Reading the tree, Epic into stories, Closure, Dependencies, Set, Tic
 
 ### Community 8 - "validate_manifests.py"
 Cohesion: 0.10
-Nodes (33): On Activation, ParsedBmod, ParsedFile, as_list(), check_repo(), collect_all_topic_ids(), core_tools_boundary_problems(), knowledge_problems() (+25 more)
+Nodes (32): On Activation, ParsedBmod, as_list(), check_repo(), collect_all_topic_ids(), core_tools_boundary_problems(), knowledge_problems(), load() (+24 more)
 
 ### Community 9 - "TicketError"
 Cohesion: 0.07
@@ -1144,38 +1138,38 @@ Nodes (24): Every container, in order, Initiative into epics, One message, then 
 
 ### Community 13 - ".claude/skills/bmad/scripts/knowledge.py"
 Cohesion: 0.08
-Nodes (38): manifest_problem(), Module, read_document(), read_record(), scan(), build_index(), _cell(), collect() (+30 more)
+Nodes (36): Module, read_document(), build_index(), _cell(), collect(), collect_custom_knowledge(), collect_custom_templates(), _dedupe_roots() (+28 more)
 
-### Community 14 - "Any"
-Cohesion: 0.17
-Nodes (21): _check_missing_file_refs(), _check_rules_file_for_skill(), _check_skill_override_file(), _detect_keyed_merge_field(), _extract_capabilities_table(), _extract_concrete_file_refs(), _filter_rule_against_schema(), load_cross_boundary_toml() (+13 more)
+### Community 14 - ".claude/skills/bmad/scripts/setup.py"
+Cohesion: 0.06
+Nodes (29): locate_skills(), unique_folders(), bmad_report(), declared_scripts_tree(), discover_installation(), discover_installed_files(), fix_command(), flatten_module_answers() (+21 more)
 
 ### Community 15 - ".agents/skills/bmad/scripts/setup.py"
-Cohesion: 0.06
-Nodes (57): bmad_report(), create_junction(), custom_gitignore_problems(), custom_gitignore_state(), declared_scripts_tree(), duplicates_json(), effective_user_config(), ensure_dir() (+49 more)
+Cohesion: 0.05
+Nodes (85): bmad_report(), copy_version(), core_answers(), create_junction(), current_answers(), custom_gitignore_problems(), custom_gitignore_state(), declared_scripts_tree() (+77 more)
 
-### Community 16 - ".claude/skills/bmad-brainstorming/scripts/frontmatter.py"
-Cohesion: 0.15
-Nodes (10): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), split() (+2 more)
+### Community 16 - ".claude/skills/bmad-brainstorming/scripts/ideas.py"
+Cohesion: 0.11
+Nodes (21): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), split() (+13 more)
 
 ### Community 17 - "resolve_personas.py"
 Cohesion: 0.11
 Nodes (18): _alias(), _bad_member(), _brief(), build_pool(), register(), _emit(), find_party_skill(), load_config_agents() (+10 more)
 
-### Community 18 - "eval_common.py"
-Cohesion: 0.09
-Nodes (26): build_argv(), build_case_env(), CleanRoomPool, contained(), ensure_results_gitignore(), expand_home(), find_bmad_root(), _find_git_common_dir() (+18 more)
+### Community 18 - "plan-transicao-suave-e-duracao-15s.md"
+Cohesion: 0.33
+Nodes (5): Implementation Notes, Intent, Plan Change Log, Review Triage Log, Verification
 
 ### Community 19 - ".claude/skills/bmad/scripts/render_skill.py"
 Cohesion: 0.05
-Nodes (50): structural_merge(), _ArgumentParser, _bind_customization(), _canonical_json(), _check_persistent_layers(), _ConfigTable, _Context, _CustomizationTable (+42 more)
+Nodes (50): _ArgumentParser, _bind_customization(), _canonical_json(), _check_persistent_layers(), _ConfigTable, _Context, _CustomizationTable, _declares() (+42 more)
 
 ### Community 20 - ".agents/skills/bmad/scripts/config_utils.py"
-Cohesion: 0.05
-Nodes (53): _anchor_layer_paths(), _anchor_single_path(), central_config_layers(), central_config_layers_for_roots(), check_central_config(), _collect_table_keys_and_open_prefixes(), discover_default_skill_roots(), _discover_module_schemas() (+45 more)
+Cohesion: 0.06
+Nodes (44): apply_worktree_path_fallbacks(), central_config_layers_for_roots(), check_central_config(), _collect_table_keys_and_open_prefixes(), discover_default_skill_roots(), _discover_module_schemas(), expand_config_path(), find_bmad_roots() (+36 more)
 
 ### Community 21 - "brain.py"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (23): _card(), categories(), category_style(), filter_cats(), find(), fmt_categories(), fmt_list(), fmt_show() (+15 more)
 
 ### Community 22 - "progress.py"
@@ -1194,9 +1188,9 @@ Nodes (3): chars(), propose_cut(), split()
 Cohesion: 0.14
 Nodes (34): _companion_template(), _expand_ref_candidates(), _extract_project_relative(), find_bmad_roots(), _find_git_common_dir(), _find_git_repo_root(), _find_linked_workspace_root(), find_project_root() (+26 more)
 
-### Community 26 - ".claude/skills/bmad/scripts/setup.py"
-Cohesion: 0.07
-Nodes (53): worktree_fallback_user_config_path(), backup_bmad(), create_junction(), custom_gitignore_state(), declared_scripts_tree(), effective_user_config(), ensure_dir(), ensure_file() (+45 more)
+### Community 26 - "is_link"
+Cohesion: 0.16
+Nodes (21): create_junction(), ensure_dir(), ensure_file(), ensure_plain_tree(), ensure_scripts(), is_junction(), is_link(), _link_target() (+13 more)
 
 ### Community 27 - "package.json"
 Cohesion: 0.06
@@ -1207,36 +1201,36 @@ Cohesion: 0.15
 Nodes (15): split(), ack(), add_target(), append_line(), cmd_append(), cmd_init(), cmd_set(), detect_eol() (+7 more)
 
 ### Community 29 - ".claude/skills/bmad/scripts/setup.py"
-Cohesion: 0.04
-Nodes (59): install_command(), bmad_report(), cli(), copy_version(), custom_gitignore_problems(), _default_status_extra_roots(), discover_installation(), discover_installed_files() (+51 more)
+Cohesion: 0.05
+Nodes (55): ConfigQuestion, install_command(), cli(), copy_version(), custom_gitignore_problems(), custom_gitignore_state(), _default_status_extra_roots(), duplicates_json() (+47 more)
 
 ### Community 30 - ".claude/skills/bmad/scripts/migrate_v6.py"
 Cohesion: 0.06
-Nodes (50): 2. Fix, load(), add_lines(), append_force(), append_text(), bullets(), cap_scope(), clean() (+42 more)
+Nodes (52): 2. Fix, add_lines(), append_force(), append_text(), backup_bmad(), bullets(), cap_scope(), clean() (+44 more)
 
 ### Community 31 - "os"
-Cohesion: 0.07
-Nodes (39): add_lines(), append_force(), append_text(), backup_bmad(), bullets(), cap_scope(), companion_files(), companion_path() (+31 more)
+Cohesion: 0.06
+Nodes (51): 2. Fix, add_lines(), append_force(), append_text(), backup_bmad(), bullets(), cap_scope(), clean() (+43 more)
 
-### Community 32 - "Any"
-Cohesion: 0.15
-Nodes (22): _check_missing_file_refs(), _check_rules_file_for_skill(), _check_skill_override_file(), _detect_keyed_merge_field(), _extract_capabilities_table(), _extract_concrete_file_refs(), _filter_rule_against_schema(), _filter_tool_entries() (+14 more)
+### Community 32 - ".agents/skills/bmad/scripts/config_utils.py"
+Cohesion: 0.07
+Nodes (43): _anchor_layer_paths(), _walk(), _anchor_single_path(), _walk(), check_customization(), _check_missing_file_refs(), _check_rules_file_for_skill(), _check_skill_override_file() (+35 more)
 
 ### Community 33 - ".agents/skills/bmad-shard-pro/scripts/shard_tool.py"
-Cohesion: 0.07
-Nodes (50): all_shards(), ambiguous_anchors(), anchor_slug(), block_spans(), body_lines(), body_start(), broken_links(), check_folder() (+42 more)
+Cohesion: 0.06
+Nodes (53): all_shards(), ambiguous_anchors(), anchor_slug(), block_spans(), body_lines(), body_start(), broken_links(), check_folder() (+45 more)
 
 ### Community 34 - "run_evals.py"
-Cohesion: 0.05
-Nodes (43): account_transcript(), add_harness_args(), make_run_dir(), read_json(), resolve_harness(), results_dir_for(), run_each_harness(), run_in_clean_room() (+35 more)
+Cohesion: 0.04
+Nodes (69): account_transcript(), add_harness_args(), build_argv(), build_case_env(), CleanRoomPool, contained(), ensure_results_gitignore(), expand_home() (+61 more)
 
 ### Community 35 - ".agents/skills/bmad/scripts/detect_env.py"
-Cohesion: 0.06
-Nodes (45): ConfigError, normalize_harness_slug(), _normalize_model_entry_dict(), parse_model_entries(), project_user_config_path(), resolve_models(), worktree_fallback_user_config_candidate(), _atomic_write_text() (+37 more)
+Cohesion: 0.05
+Nodes (53): ConfigError, _dedupe_strings(), _filter_tool_entries(), normalize_harness_slug(), _normalize_model_entry_dict(), _normalize_tag_list(), parse_literal_string_list(), parse_model_entries() (+45 more)
 
 ### Community 36 - "LoginPage.jsx"
-Cohesion: 0.14
-Nodes (10): 2. Edição de slides — ✅ já implementado no backend, 3. Papéis de usuário (RBAC) — ✅ já implementado no backend, 4. Reuso de refresh token revogado (segurança de sessão) — ✅ implementado no backend, 5. Checagem de arquivo vs. tipo declarado — ✅ implementado no backend, Divergências / bugs do backend — status, Mudanças planejadas no backend (OF TV) — o que afeta o front, @tanstack/react-query, LoginPage() (+2 more)
+Cohesion: 0.15
+Nodes (9): 2. Edição de slides — ✅ já implementado no backend, 3. Papéis de usuário (RBAC) — ✅ já implementado no backend, 4. Reuso de refresh token revogado (segurança de sessão) — ✅ implementado no backend, 5. Checagem de arquivo vs. tipo declarado — ✅ implementado no backend, Divergências / bugs do backend — status, Mudanças planejadas no backend (OF TV) — o que afeta o front, LoginPage(), getApiErrorMessage() (+1 more)
 
 ### Community 37 - ".agents/skills/bmod-method/scripts/tickets.py"
 Cohesion: 0.10
@@ -1246,9 +1240,9 @@ Nodes (30): body_of(), classify(), _companion_template(), container_metadata(), 
 Cohesion: 0.15
 Nodes (15): count_paths(), count_tokens(), iter_text_files(), main(), read_text(), blank_fences(), check(), lost_in() (+7 more)
 
-### Community 39 - "copy"
-Cohesion: 0.09
-Nodes (21): central_config_layers(), central_config_layers_for_roots(), check_central_config(), _enrich_with_tooling(), expand_config_path(), _filter_tool_entries(), load_module_defaults(), merge_layers() (+13 more)
+### Community 39 - "ConfigError"
+Cohesion: 0.06
+Nodes (35): apply_worktree_path_fallbacks(), ConfigError, _dedupe_strings(), _enrich_with_tooling(), expand_config_path(), _extract_capabilities_table(), _filter_tool_entries(), merge_legacy_external_handoffs() (+27 more)
 
 ### Community 40 - "bmad-customize/scripts/frontmatter.py"
 Cohesion: 0.15
@@ -1259,28 +1253,28 @@ Cohesion: 0.11
 Nodes (17): 1. Assess and report, 2. Ask what they bring, 3. Discover and verify, 4. Interview the gaps, 5. Show the block, then write it, 6. Close, Adoption, Audit (+9 more)
 
 ### Community 42 - ".agents/skills/bmad/scripts/bmod_utils.py"
-Cohesion: 0.08
-Nodes (43): absent_records(), compare_prerelease(), compare_semver(), ConfigDefault, conflicting_question_key(), grouped(), is_skill(), KnowledgeEntry (+35 more)
+Cohesion: 0.07
+Nodes (48): absent_records(), compare_prerelease(), compare_semver(), ConfigDefault, ConfigQuestion, conflicting_question_key(), grouped(), install_command() (+40 more)
 
 ### Community 43 - "bmad-shard-pro/scripts/frontmatter.py"
+Cohesion: 0.17
+Nodes (9): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), _TypedLoader (+1 more)
+
+### Community 44 - "yaml"
 Cohesion: 0.15
 Nodes (10): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), split() (+2 more)
 
-### Community 44 - "yaml"
-Cohesion: 0.18
-Nodes (9): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), _TypedLoader (+1 more)
-
 ### Community 45 - "sys"
-Cohesion: 0.13
-Nodes (14): _emit(), _file_list(), _git_log(), JsonArgumentParser, main(), _parse_log(), _parse_numstat_line(), _emit() (+6 more)
+Cohesion: 0.09
+Nodes (19): _emit(), _file_list(), _git_log(), JsonArgumentParser, main(), _parse_log(), _parse_numstat_line(), default_skill_name() (+11 more)
 
 ### Community 46 - "yaml"
 Cohesion: 0.17
 Nodes (9): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), _TypedLoader (+1 more)
 
 ### Community 47 - ".agents/skills/bmad/scripts/knowledge.py"
-Cohesion: 0.08
-Nodes (36): Module, read_document(), build_index(), _cell(), collect(), collect_custom_knowledge(), collect_custom_templates(), _dedupe_roots() (+28 more)
+Cohesion: 0.06
+Nodes (46): Module, read_document(), split(), build_index(), _cell(), collect(), collect_custom_knowledge(), collect_custom_templates() (+38 more)
 
 ### Community 48 - "cmd_citations"
 Cohesion: 0.10
@@ -1291,7 +1285,7 @@ Cohesion: 0.17
 Nodes (9): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), _TypedLoader (+1 more)
 
 ### Community 50 - "founder_numbers.py"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (34): build_parser(), finite(), fraction_warnings(), growth(), InputError, load_cap_table(), main(), market_size() (+26 more)
 
 ### Community 51 - "Retrospective Workflow"
@@ -1299,20 +1293,20 @@ Cohesion: 0.12
 Nodes (15): Conventions, Flow, Inputs, Modes, On Activation, Phase 1 — Gather, Phase 2 — Analyze, Phase 3 — Team Discussion (opt-in) (+7 more)
 
 ### Community 52 - ".claude/skills/bmad/scripts/resolve_customization.py"
-Cohesion: 0.14
-Nodes (14): _anchor_customization_file_refs(), _rewrite_str(), _walk(), check_customization(), load_customization_for_roots(), _resolve_personal_custom_file(), candidate_project_roots(), extract_key() (+6 more)
+Cohesion: 0.23
+Nodes (9): find_bmad_roots(), candidate_project_roots(), extract_key(), has_override(), main(), report_owed_setup(), script_project_root(), warn_on_masked_override() (+1 more)
 
 ### Community 53 - ".agents/skills/bmad/scripts/startup_check.py"
 Cohesion: 0.10
 Nodes (35): _atomic_write_file(), cache_dir(), can_write_project_state(), cli(), _default_extra_roots(), dismiss_versions(), _ensure_private_cache_dir(), fallback_state_path() (+27 more)
 
 ### Community 54 - "tomllib"
-Cohesion: 0.11
-Nodes (21): drop_path(), lines_without_key(), text_without_keys(), core_answers(), current_answers(), fill_keep(), fill_team_config(), header_path() (+13 more)
+Cohesion: 0.08
+Nodes (28): parse_toml(), worktree_fallback_user_config_path(), drop_path(), lines_without_key(), text_without_keys(), core_answers(), current_answers(), existing_team_config() (+20 more)
 
 ### Community 55 - ".agents/skills/bmad/scripts/list_templates.py"
-Cohesion: 0.07
-Nodes (25): body(), built_ids(), drop_sections(), fetch_url(), first_comments(), github_files(), listed(), _load_config_utils() (+17 more)
+Cohesion: 0.06
+Nodes (25): absolute(), absolute_lint(), beside(), beside_lint(), body(), built_ids(), drop_sections(), fetch_url() (+17 more)
 
 ### Community 56 - "output_folder"
 Cohesion: 0.11
@@ -1335,8 +1329,8 @@ Cohesion: 0.13
 Nodes (14): Admin (Painel Administrativo - `/admin`), API, Contribuição, Estrutura do Projeto, Funcionalidades, Instalação, Licença, Melhorias Futuras (Roadmap) (+6 more)
 
 ### Community 61 - "AdminPage.jsx"
-Cohesion: 0.12
-Nodes (20): 1. Ordenação de slides — ✅ já implementado no backend, @mui/icons-material, AdminPage(), normalizeText(), FilterSearch(), TABS, Header(), formatDate() (+12 more)
+Cohesion: 0.15
+Nodes (12): @mui/icons-material, AdminPage(), normalizeText(), FilterSearch(), TABS, Header(), formatDate(), SlideItem() (+4 more)
 
 ### Community 62 - "Drift — Experience Spine"
 Cohesion: 0.14
@@ -1370,9 +1364,9 @@ Nodes (13): Benefits, Governance, Initiatives, Justification, Risks and issues, 
 Cohesion: 0.14
 Nodes (13): Audience, Background, Channels and activities, Competition, Go or no-go criteria, Messaging, Objective, Pricing (+5 more)
 
-### Community 70 - "UsersPage.jsx"
-Cohesion: 0.24
-Nodes (9): getInitials(), USERS_KEY, UsersPage(), getUsers(), updateUserRole(), hasPermission(), PERMISSIONS, ROLE_LABELS (+1 more)
+### Community 70 - "useAuth"
+Cohesion: 0.16
+Nodes (17): react-router, AdminLayout(), getInitials(), PrivateRoute(), RoleRoute(), useAuth(), getInitials(), USERS_KEY (+9 more)
 
 ### Community 71 - "Quill — Experience Spine"
 Cohesion: 0.15
@@ -1459,8 +1453,8 @@ Cohesion: 0.27
 Nodes (11): cmd_add(), cmd_open(), cmd_set(), cmd_start(), count(), done(), log_path(), LogError (+3 more)
 
 ### Community 92 - "apiClient.js"
-Cohesion: 0.33
-Nodes (6): react, AuthContextProvider(), AuthContext, initialAuthState, authReducer(), decodeJwtPayload()
+Cohesion: 0.24
+Nodes (8): react, AuthContextProvider(), AuthContext, initialAuthState, authReducer(), queryClient, router, registerMediaCache()
 
 ### Community 93 - "BMad Brainstorming"
 Cohesion: 0.18
@@ -1634,9 +1628,9 @@ Nodes (40): Architectural principles, Ticket-tree vs. standalone templates, Wins
 Cohesion: 0.22
 Nodes (8): Forget, New faces, Party Memory, Read it on entry — distill, don't dump, What's worth remembering, When to write, Where it lives, Write it
 
-### Community 136 - ".agents/skills/bmad/scripts/resolve_config.py"
-Cohesion: 0.08
-Nodes (22): apply_worktree_path_fallbacks(), _dedupe_strings(), _enrich_with_tooling(), find_bmad_roots(), merge_layers(), merge_legacy_external_handoffs(), merge_legacy_external_sources(), _normalize_filter_tags() (+14 more)
+### Community 136 - "_anchor_customization_file_refs"
+Cohesion: 0.50
+Nodes (3): _anchor_customization_file_refs(), _rewrite_str(), _walk()
 
 ### Community 137 - "Detailed Mapping"
 Cohesion: 0.05
@@ -1650,9 +1644,9 @@ Nodes (8): Agree the plan, Assess, Build, Check, then report, Conventions, On ac
 Cohesion: 0.22
 Nodes (8): Constraints, Decisions, Goals, Needs, Open questions, Out of scope, Risks and concerns, {title}
 
-### Community 140 - "InstalledModule"
-Cohesion: 0.17
-Nodes (11): ConfigQuestion, find_missing_defaults(), find_pending_questions(), has_path(), InstalledModule, _is_bytecode_artifact(), list_config_questions(), pending_config_questions() (+3 more)
+### Community 140 - "is_path_field"
+Cohesion: 0.40
+Nodes (4): _walk(), _walk(), is_path_field(), _is_path_key()
 
 ### Community 141 - "[Title]"
 Cohesion: 0.25
@@ -1685,10 +1679,6 @@ Nodes (7): Choose the template, Finish, Ingest, Keep the raw, On activation, Rev
 ### Community 148 - "Decide: Routing and the Acceptance Verdict"
 Cohesion: 0.25
 Nodes (7): Action items, Decide: Routing and the Acceptance Verdict, Decision records, Previous-retro follow-through, Route each finding, The verdict, Unfinished tickets
-
-### Community 149 - ".claude/skills/bmad-brainstorming/scripts/ideas.py"
-Cohesion: 0.27
-Nodes (11): cmd_add(), cmd_open(), cmd_set(), cmd_start(), count(), done(), log_path(), LogError (+3 more)
 
 ### Community 150 - "{title}"
 Cohesion: 0.25
@@ -1831,7 +1821,7 @@ Cohesion: 0.33
 Nodes (5): A Document No Template Names, Context Extraction, Update, Update, Validate, and Untemplated Documents, Validate
 
 ### Community 186 - ".agents/skills/bmad-brainstorming/scripts/brain.py"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (23): _card(), categories(), category_style(), filter_cats(), find(), fmt_categories(), fmt_list(), fmt_show() (+15 more)
 
 ### Community 187 - "Editorial Lenses — Common Ground"
@@ -1883,8 +1873,8 @@ Cohesion: 0.12
 Nodes (20): append_line(), blob_lines(), cell_html(), check_code(), check_history(), cmd_anchors(), find_block(), git() (+12 more)
 
 ### Community 199 - ".claude/skills/bmad/scripts/frontmatter.py"
-Cohesion: 0.19
-Nodes (8): dump(), _Dumper, _FlowLists, _key(), Quoted, set_fields(), _TypedLoader, _yaml()
+Cohesion: 0.17
+Nodes (9): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), _TypedLoader (+1 more)
 
 ### Community 200 - "Excalidraw Wireframe Renderer"
 Cohesion: 0.40
@@ -1967,8 +1957,8 @@ Cohesion: 0.35
 Nodes (7): cmd_recall(), cmd_remember(), count(), main(), memory_path(), PartyMemoryError, report()
 
 ### Community 220 - "argparse"
-Cohesion: 0.10
-Nodes (20): extract(), load(), main(), merge(), _resolve_bmad_roots(), store_config(), extract(), load() (+12 more)
+Cohesion: 0.05
+Nodes (28): extract(), load(), main(), merge(), _resolve_bmad_roots(), store_config(), extract(), load() (+20 more)
 
 ### Community 221 - "External Design Tools"
 Cohesion: 0.50
@@ -2031,8 +2021,8 @@ Cohesion: 0.50
 Nodes (3): How to run it, Team Discussion (opt-in), When to run it
 
 ### Community 236 - ".claude/skills/bmad-shard-pro/scripts/shard_tool.py"
-Cohesion: 0.07
-Nodes (50): all_shards(), ambiguous_anchors(), anchor_slug(), block_spans(), body_lines(), body_start(), broken_links(), check_folder() (+42 more)
+Cohesion: 0.06
+Nodes (54): split(), all_shards(), ambiguous_anchors(), anchor_slug(), block_spans(), body_lines(), body_start(), broken_links() (+46 more)
 
 ### Community 237 - "Board"
 Cohesion: 0.29
@@ -2103,7 +2093,7 @@ Cohesion: 0.06
 Nodes (34): Appendix, Approval, Assumptions, Assumptions and Dependencies, Dependencies, Entry Criteria, Execution Strategy, Executive Summary (+26 more)
 
 ### Community 321 - "scan_legacy_module.py"
-Cohesion: 0.34
+Cohesion: 0.31
 Nodes (10): config_key(), find_one(), load_module_yaml(), main(), read_help_rows(), rel(), scan(), skill_dirs() (+2 more)
 
 ### Community 322 - "http-probe-port.mjs"
@@ -2151,11 +2141,11 @@ Cohesion: 0.12
 Nodes (30): A, B, C, D, correct, explanation, id, options (+22 more)
 
 ### Community 333 - ".agents/skills/bmad/scripts/roster.py"
-Cohesion: 0.12
-Nodes (17): load_central_config(), add_group(), add_member(), agent_identity(), apply_central_agents(), _brief_intro(), brief_report(), collect() (+9 more)
+Cohesion: 0.11
+Nodes (18): central_config_layers(), load_central_config(), add_group(), add_member(), agent_identity(), apply_central_agents(), _brief_intro(), brief_report() (+10 more)
 
 ### Community 334 - ".agents/skills/bmad/scripts/render_skill.py"
-Cohesion: 0.05
+Cohesion: 0.04
 Nodes (50): _ArgumentParser, _bind_customization(), _canonical_json(), _check_persistent_layers(), _ConfigTable, _Context, _CustomizationTable, _declares() (+42 more)
 
 ### Community 335 - "variables"
@@ -2167,8 +2157,8 @@ Cohesion: 0.12
 Nodes (15): directions(), exclude(), filter_rows(), find(), fmt_directions(), fmt_rows(), load(), load_customization() (+7 more)
 
 ### Community 337 - "media-sw.js"
-Cohesion: 0.52
-Nodes (5): cacheKey(), fetchAndStore(), handleMedia(), rangeResponse(), trimCache()
+Cohesion: 0.43
+Nodes (6): cacheKey(), fetchAndStore(), handleMedia(), originsWithoutCors, rangeResponse(), trimCache()
 
 ### Community 338 - ".agents/skills/bmad/scripts/modules.py"
 Cohesion: 0.13
@@ -2191,7 +2181,7 @@ Cohesion: 0.07
 Nodes (27): Anti-Patterns, Breaking-Change Tolerant Branch Classification, Environment Variables Reference, Example 1: HTTP Provider Verification (Remote Flow), Example 2: Verify a Named Consumer Branch, Example 3: Local Flow (Monorepo, No Broker), Example 4: Message Provider Verification (Kafka/Async), Example 5: Breaking Change Coordination (+19 more)
 
 ### Community 343 - "re"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (13): _blank_preserving_newlines(), build_parser(), compute_metrics(), die(), extract_prose_paragraphs(), filter_sections(), is_blocking(), lint_file() (+5 more)
 
 ### Community 344 - "sessions"
@@ -2204,15 +2194,15 @@ Nodes (26): completion_date, completion_percentage, experience_level, last_sessi
 
 ### Community 346 - "prepass.py"
 Cohesion: 0.11
-Nodes (20): Lens: architecture, Lens: customization, Lens: leanness, parse_frontmatter(), bmod_kind(), build(), customize_findings(), add() (+12 more)
+Nodes (21): Lens: architecture, Lens: customization, Lens: leanness, parse_frontmatter(), bmod_kind(), build(), customize_findings(), add() (+13 more)
 
 ### Community 347 - "init_skill.py"
 Cohesion: 0.16
 Nodes (17): bad_frontmatter_keys(), bmod_toml(), check(), check_customize(), check_memory_scripts(), create(), error_line(), finding() (+9 more)
 
 ### Community 348 - "{title}"
-Cohesion: 0.08
-Nodes (22): Document Templates, Workflow, Companions, Done when, Identity, Inputs, Next, Purpose and reader (+14 more)
+Cohesion: 0.06
+Nodes (30): Document Templates, Workflow, Companions, Done when, Identity, Inputs, Next, Purpose and reader (+22 more)
 
 ### Community 349 - "Winston — System Architect"
 Cohesion: 0.33
@@ -2247,7 +2237,7 @@ Cohesion: 0.08
 Nodes (25): Anti-Patterns, API Reference, Comparison with Vanilla Playwright, CSV Reader Options, CSV Reader Return Value, Download Cleanup Pattern, Example 1: UI-Triggered CSV Download, Example 2: XLSX with Multiple Sheets (+17 more)
 
 ### Community 357 - ".agents/skills/bmad-agent-po/scripts/memlog.py"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (15): split(), ack(), add_target(), append_line(), cmd_append(), cmd_init(), cmd_set(), detect_eol() (+7 more)
 
 ### Community 358 - "Step 1: Preflight & Context Loading"
@@ -2319,8 +2309,8 @@ Cohesion: 0.27
 Nodes (7): load_central_config(), dependency_notes(), install_command(), lookup(), owed(), record_in_view(), report()
 
 ### Community 375 - "scan_scripts.py"
-Cohesion: 0.17
-Nodes (13): finding(), floor_ok(), has_entry_point(), imports_any(), is_refusal(), lf_bytes(), main(), pep723_floor() (+5 more)
+Cohesion: 0.16
+Nodes (12): finding(), floor_ok(), has_entry_point(), imports_any(), is_refusal(), lf_bytes(), main(), pep723_floor() (+4 more)
 
 ### Community 376 - "Step 3C: Aggregate Test Generation Results"
 Cohesion: 0.09
@@ -2407,8 +2397,8 @@ Cohesion: 0.11
 Nodes (15): On Activation, 1. See where the project stands, 2. Answer, 3. Questions vs. action requests, 4. What's next and Close-time lookup, Help, The active initiative, output_folder() (+7 more)
 
 ### Community 397 - ".agents/skills/bmad/scripts/frontmatter.py"
-Cohesion: 0.14
-Nodes (11): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), split() (+3 more)
+Cohesion: 0.17
+Nodes (9): dump(), _Dumper, _FlowLists, _key(), load(), Quoted, set_fields(), _TypedLoader (+1 more)
 
 ### Community 398 - "MANDATORY SEQUENCE"
 Cohesion: 0.10
@@ -2466,9 +2456,9 @@ Nodes (19): Anti-Patterns, API Reference, Comparison with Vanilla Playwright, Er
 Cohesion: 0.11
 Nodes (16): Central and module settings (`config.toml` / `config.user.toml`), Central Config and Cross-Skill Rules, Cross-skill rules (`rules.toml` / `rules.user.toml`), Verify central config, Verify matching rules, BMad Customize, Complete when, Preflight (+8 more)
 
-### Community 412 - "clean"
-Cohesion: 0.06
-Nodes (35): 1. Check, 2. Fix, 3. Add or remove modules, Calling setup.py, Setup, install_command(), clean(), custom_key_notes() (+27 more)
+### Community 412 - "Setup"
+Cohesion: 0.40
+Nodes (4): 1. Check, 3. Add or remove modules, Calling setup.py, Setup
 
 ### Community 413 - "bmad-tea-automate/workflow.yaml"
 Cohesion: 0.11
@@ -2503,16 +2493,16 @@ Cohesion: 0.11
 Nodes (17): 1. Assess and report, 2. Ask what they bring, 3. Discover and verify, 4. Interview the gaps, 5. Show the block, then write it, 6. Close, Adoption, Audit (+9 more)
 
 ### Community 421 - "text_without_keys"
-Cohesion: 0.10
-Nodes (24): parse_toml(), drop_path(), lines_without_key(), text_without_keys(), core_answers(), current_answers(), existing_team_config(), fill_keep() (+16 more)
+Cohesion: 0.19
+Nodes (13): drop_path(), lines_without_key(), text_without_keys(), header_path(), insert_answer(), render_toml(), emit_scalars(), emit_tables() (+5 more)
 
 ### Community 422 - ".error"
-Cohesion: 0.11
-Nodes (15): cli(), _default_status_extra_roots(), flatten_module_answers(), load_module_answers(), main(), message_json(), module_changelog_url(), module_update_report() (+7 more)
+Cohesion: 0.08
+Nodes (20): cli(), discover_installed_files(), InstalledFile, InstalledModule, member_names(), message_json(), module_changelog_url(), module_update_report() (+12 more)
 
 ### Community 423 - ".agents/skills/bmad-facilitate/scripts/progress.py"
-Cohesion: 0.25
-Nodes (9): split(), companions_of(), expand_companion(), main(), order_of(), progress(), section_id(), sections() (+1 more)
+Cohesion: 0.32
+Nodes (8): companions_of(), expand_companion(), main(), order_of(), progress(), section_id(), sections(), _template_fields()
 
 ### Community 424 - ".agents/skills/bmad-shard-pro/scripts/frontmatter.py"
 Cohesion: 0.15
@@ -2687,16 +2677,12 @@ Cohesion: 0.12
 Nodes (15): Conventions, Flow, Inputs, Modes, On Activation, Phase 1 — Gather, Phase 2 — Analyze, Phase 3 — Team Discussion (opt-in) (+7 more)
 
 ### Community 467 - ".agents/skills/bmad/scripts/resolve_customization.py"
-Cohesion: 0.23
-Nodes (9): check_customization(), candidate_project_roots(), extract_key(), has_override(), main(), report_owed_setup(), script_project_root(), warn_on_masked_override() (+1 more)
+Cohesion: 0.13
+Nodes (14): has_matching_custom_rule(), worktree_fallback_custom_file_path(), worktree_fallback_user_config_path(), candidate_project_roots(), extract_key(), has_override(), main(), report_owed_setup() (+6 more)
 
-### Community 468 - "merged_frontmatter"
-Cohesion: 0.15
-Nodes (8): absolute(), absolute_lint(), beside(), beside_lint(), fields(), is_lint_script_path(), merged_frontmatter(), scalar()
-
-### Community 469 - "json"
-Cohesion: 0.09
-Nodes (16): collect_numeric_metrics(), delta_configs(), load_records(), main(), run_self_test(), sample_stddev(), summarize_config(), summarize_metric() (+8 more)
+### Community 469 - "aggregate_benchmark.py"
+Cohesion: 0.20
+Nodes (8): collect_numeric_metrics(), delta_configs(), load_records(), main(), run_self_test(), sample_stddev(), summarize_config(), summarize_metric()
 
 ### Community 470 - "Step 5: Validate & Complete"
 Cohesion: 0.12
@@ -3127,16 +3113,16 @@ Cohesion: 0.17
 Nodes (11): Abilities, Appearance, Arc, Background, Concept, Personality, Portrait, Relationships (+3 more)
 
 ### Community 577 - "registry.py"
-Cohesion: 0.33
+Cohesion: 0.29
 Nodes (6): common_prefix(), default_roots(), load_toml(), main(), scan(), skill_folders()
 
 ### Community 578 - "BMad Forge Idea"
 Cohesion: 0.17
 Nodes (11): BMad Forge Idea, Conventions, Discover intent, Exits, On Activation, Open the session, Overview, Set up the session (+3 more)
 
-### Community 579 - "pathlib"
-Cohesion: 0.14
-Nodes (8): files_under(), flatten_default_keys(), load_manifest(), main(), scan(), skill_folders(), run(), ScriptTest
+### Community 579 - "scan_config_reads.py"
+Cohesion: 0.38
+Nodes (6): files_under(), flatten_default_keys(), load_manifest(), main(), scan(), skill_folders()
 
 ### Community 580 - "{title}"
 Cohesion: 0.17
@@ -3354,10 +3340,6 @@ Nodes (9): Another pass, and when to stop, Changing review for good, Hand back, 
 Cohesion: 0.20
 Nodes (9): Boundaries, Constraints, Description, Done when, Notes, Outcome, References, Requirements (+1 more)
 
-### Community 635 - "is_path_field"
-Cohesion: 0.40
-Nodes (4): _walk(), _walk(), is_path_field(), _is_path_key()
-
 ### Community 636 - "INSTRUCTIONS"
 Cohesion: 0.20
 Nodes (9): Baseline, Implement, INSTRUCTIONS, Matrix Test Audit, NEXT, PRECONDITION, RULES, Stage the Diff (+1 more)
@@ -3470,10 +3452,6 @@ Nodes (10): Acceptable Overlap (Defense in Depth), Coverage by Test Level, Cover
 Cohesion: 0.20
 Nodes (9): Explain the why, not the MUST, Outcome-Driven Prompt Quality, The bare model, The description is the trigger, The tests, The two-version comparison, Use words the model already holds, Who reads this (+1 more)
 
-### Community 664 - "datetime"
-Cohesion: 0.28
-Nodes (3): main(), shipped_name(), substitute_vars()
-
 ### Community 665 - "Webhook Provider Patterns"
 Cohesion: 0.20
 Nodes (9): Custom Provider, MockoonWebhookProvider, MockServerWebhookProvider, Principle, Provider Comparison, Related Fragments, Webhook Provider Patterns, WebhookProvider Interface (+1 more)
@@ -3515,12 +3493,8 @@ Cohesion: 0.22
 Nodes (8): Concept and promise, Daily life and taboos, Factions and tensions, Frontier and mysteries, Governing rules and costs, Physical and sensory world, Table of Contents, {title}
 
 ### Community 675 - "apiClient.js"
-Cohesion: 0.42
-Nodes (7): PrivateRoute(), instance, isAuthRoute(), refreshSession(), restoreSession(), runRefreshExclusive(), setAuthInterceptor()
-
-### Community 676 - "BMad Facilitate"
 Cohesion: 0.22
-Nodes (8): BMad Facilitate, Conventions, Create and resume, Facilitation, On activation, Progress, Routing map, Writing and visuals
+Nodes (13): 1. Ordenação de slides — ✅ já implementado no backend, @tanstack/react-query, REORDER_MUTATION_KEY, SLIDES_KEY, useReorderSlides(), useSlides(), getSlides(), instance (+5 more)
 
 ### Community 677 - "Party Memory"
 Cohesion: 0.22
@@ -3606,13 +3580,9 @@ Nodes (8): 1. Identify Performance Violations, 2. Calculate Performance Score, E
 Cohesion: 0.22
 Nodes (9): Decision Criteria Evaluation, GATE DECISION: {PASS | CONCERNS | FAIL | WAIVED}, Next Steps, P0 Criteria (Must ALL Pass), P1 Criteria (Required for PASS, May Accept for CONCERNS), P2/P3 Criteria (Informational, Don't Block), PHASE 2: QUALITY GATE DECISION, Rationale (+1 more)
 
-### Community 699 - "router.jsx"
-Cohesion: 0.14
-Nodes (12): react-router, AdminLayout(), getInitials(), RoleRoute(), PlayerPage(), Slider(), useActiveSlide(), queryClient (+4 more)
-
-### Community 700 - "lookup_homes"
-Cohesion: 0.40
-Nodes (3): defines(), identifiers(), lookup_homes()
+### Community 699 - "PlayerPage.jsx"
+Cohesion: 0.29
+Nodes (6): PlayerPage(), SlideMedia(), Slider(), useActiveSlide(), getActiveSlides(), syncMediaCache()
 
 ### Community 701 - "_mirror_values"
 Cohesion: 0.33
@@ -3817,10 +3787,6 @@ Nodes (6): Edge-Case Lens, Findings shape, Step 1: Exhaustive path analysis, Ste
 ### Community 751 - "Structure Models"
 Cohesion: 0.29
 Nodes (6): Explanation (Conceptual), Prompt/Task Definition (Functional), Reference/Database, Strategic/Context (Pyramid), Structure Models, Tutorial/Guide (Linear)
-
-### Community 752 - "lookup_homes"
-Cohesion: 0.40
-Nodes (3): defines(), identifiers(), lookup_homes()
 
 ### Community 753 - "{title}"
 Cohesion: 0.29
@@ -4779,22 +4745,22 @@ Cohesion: 0.67
 Nodes (3): Gate Decision Document, Gate JSON, Phase 2 Output Validation
 
 ## Knowledge Gaps
-- **184 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **185 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `active_initiative()` connect `active_initiative` to `BMad Customize`, `validate_manifests.py`, `TicketError`, `Slicing`, `BMad Forge Idea`, `Path`, `BMad Brainstorming`?**
+- **Why does `output_folder()` connect `output_folder` to `BMad Forge Idea`, `BMad Deep Recon`, `Deferred Work Format`, `Board`, `.agents/skills/bmad/scripts/setup.py`, `Party Mode`, `.agents/skills/bmad/scripts/resolve_customization.py`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `detect_env.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05372405372405373 - nodes in this community are weakly interconnected._
-- **Why does `active_initiative()` connect `active_initiative` to `Winston — System Architect (`bmad-agent-architect`)`, `Sally — UX Designer (`bmad-agent-ux-designer`)`, `BMad Forge Idea`, `Slicing`, `John — Product Manager`, `.agents/skills/bmod-method/scripts/tickets.py`, `Sally — UX Designer`, `BMad Deep Recon`, `Path`, `Path`, `output_folder`, `Why BMad, SDD, and Active Initiatives`, `Party Mode`, `BMad Customize`, `Winston — System Architect`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+  _Cohesion score 0.07139079851930195 - nodes in this community are weakly interconnected._
+- **Why does `order_problems()` connect `{title}` to `.agents/skills/bmad/scripts/knowledge.py`, `.agents/skills/bmad/scripts/list_templates.py`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `Path` be split into smaller, more focused modules?**
   _Cohesion score 0.12873563218390804 - nodes in this community are weakly interconnected._
-- **Why does `next_id()` connect `Slicing` to `cmd_move`, `Path`, `.agents/skills/bmod-method/scripts/tickets.py`?**
+- **Why does `next_id()` connect `Slicing` to `Path`, `TicketError`, `TicketError`, `status_view`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `.claude/skills/bmad/scripts/config_utils.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06460206460206461 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05871980250396756 - nodes in this community are weakly interconnected._
 - **Should `sys` be split into smaller, more focused modules?**
   _Cohesion score 0.10227272727272728 - nodes in this community are weakly interconnected._
